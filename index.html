@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>番茄鐘</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="timer">
+    <h1>番茄鐘</h1>
+    <div class="modes" role="group" aria-label="計時模式">
+      <button type="button" data-mode="focus" aria-pressed="true">專注 · 25 分鐘</button>
+      <button type="button" data-mode="break" aria-pressed="false">休息 · 5 分鐘</button>
+    </div>
+    <div class="dial">
+      <div class="dial-face">
+        <p class="readout" id="time" role="timer" aria-label="剩餘時間">25:00</p>
+        <p class="status" id="status" role="status">準備開始</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="toggle">開始</button>
+      <button type="button" id="reset">重設</button>
+    </div>
+    <details class="settings">
+      <summary>自訂時間</summary>
+      <form id="duration-form">
+        <label>專注（分鐘） <input name="focus" type="number" min="1" max="999" step="1" value="25" required></label>
+        <label>休息（分鐘） <input name="break" type="number" min="1" max="999" step="1" value="5" required></label>
+        <button type="submit">套用</button>
+        <p id="duration-feedback" role="status"></p>
+      </form>
+    </details>
+  </main>
+</body>
+</html>
